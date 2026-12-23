@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#211a2b">
+<title>𝓤=𝓬</title>
+<link rel="stylesheet" href="./src/css/style.css">
+<link rel="stylesheet" href="./src/css/learning.css">
+<link rel="stylesheet" href="./src/css/story.css">
+</head>
+<body data-theme="none">
+
+<!-- Video Theme 3 -->
+<video class="theme3-video-bg" id="theme3Video" muted loop playsinline preload="metadata" aria-hidden="true">
+  <source src="./src/asset/theme/background3.webm" type="video/webm">
+</video>
+
+<!-- Efek Theme 1 (Nuansa Alam) -->
+<div class="theme1-nature" id="theme1Nature" aria-hidden="true">
+  <div class="theme1-leaves" id="theme1Leaves"></div>
+  <div class="theme1-wind" id="theme1Wind"></div>
+</div>
+
+<!-- Efek Theme 2 (Mawar) -->
+<div class="theme-particles" id="themeParticles" aria-hidden="true"></div>
+
+<div class="theme3-gust" aria-hidden="true"></div>
+<div class="theme3-wind" id="theme3Wind" aria-hidden="true"></div>
+
+<header class="topbar">
+  <button class="brand-button" id="menuTrigger" type="button" aria-expanded="false" aria-controls="navigationDrawer" aria-label="Buka navigasi">
+    <span class="mascot-shell" id="mascotShell"><span class="mascot-core"><span class="slime-sprite" aria-hidden="true"></span></span></span>
+    <span class="brand-wordmark">𝓤=𝓬</span>
+  </button>
+  <span class="topbar-hint">Tap the slime to open menu ✦</span>
+
+  <div class="topbar-right">
+    <!-- Quick Theme Picker -->
+    <div class="theme-quick-picker" id="themeQuickPicker">
+      <button class="theme-pick-toggle" id="themePickToggle" type="button" aria-expanded="false" aria-label="Pilih theme">
+        <span class="theme-pick-dot"></span>
+        <span id="themePickLabel">No Theme</span>
+        <span class="theme-pick-caret">▾</span>
+      </button>
+      <div class="theme-pick-menu" id="themePickMenu" role="menu">
+        <button class="theme-pick-item" type="button" data-quick-theme="none">
+          <span class="tp-swatch sw-none"></span>
+          <span><strong>No Theme</strong><small>Neutral · Basic</small></span>
+        </button>
+        <button class="theme-pick-item" type="button" data-quick-theme="happy">
+          <span class="tp-swatch sw-happy"></span>
+          <span><strong>Theme 1</strong><small>Nature · Wind &amp; Leaves</small></span>
+        </button>
+        <button class="theme-pick-item" type="button" data-quick-theme="rose">
+          <span class="tp-swatch sw-rose"></span>
+          <span><strong>Theme 2</strong><small>Blood Rose &amp; Chess</small></span>
+        </button>
+        <button class="theme-pick-item" type="button" data-quick-theme="drive">
+          <span class="tp-swatch sw-drive"></span>
+          <span><strong>Theme 3</strong><small>Eurobeat · Wind Run</small></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Universal Theme Music Player -->
+    <div class="theme-music-control" id="themeMusicControl" aria-label="Theme music player">
+      <span class="theme-music-label">NOW PLAYING</span>
+      <div class="theme-music-track" id="themeMusicTrack">No Track</div>
+      <div class="theme-music-buttons">
+        <button class="theme-music-btn" id="themePrevButton" type="button" aria-label="Sebelumnya" title="Sebelumnya">⏮</button>
+        <button class="theme-music-btn primary" id="themePlayButton" type="button" aria-label="Play/Pause" title="Play / Pause">▶</button>
+        <button class="theme-music-btn" id="themeNextButton" type="button" aria-label="Berikutnya" title="Berikutnya">⏭</button>
+        <button class="theme-music-btn" id="themeShuffleButton" type="button" aria-label="Acak" aria-pressed="true" title="Acak">🔀</button>
+        <div class="theme-music-volume">
+          <span>♫</span>
+          <input id="topVolumeControl" type="range" min="0" max="1" step="0.01" value="0.35" aria-label="Volume musik">
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="drawer-scrim" id="drawerScrim"></div>
+
+<aside class="nav-drawer" id="navigationDrawer" aria-label="Main navigation" aria-hidden="true">
+  <div class="drawer-head">
+    <div class="drawer-kicker">U=C MENU</div>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="Tutup navigasi">×</button>
+  </div>
+
+  <nav class="nav-links">
+    <button class="nav-link active" type="button" data-action="home"><span class="nav-ico">⌂</span>Home</button>
+    <button class="nav-link" type="button" data-action="learning"><span class="nav-ico">▤</span>Learning Space</button>
+    <button class="nav-link" type="button" data-action="story"><span class="nav-ico">✧</span>Story Mode</button>
+  </nav>
+
+  <div class="drawer-divider"></div>
+
+  <section aria-label="Theme selection">
+    <div class="drawer-section-title">CHOOSE YOUR THEME</div>
+    <div class="theme-options">
+      <button class="theme-option selected" type="button" data-theme-choice="none">
+        <span class="theme-check">✓</span><strong>No Theme</strong><small>Neutral · Basic</small>
+      </button>
+      <button class="theme-option" type="button" data-theme-choice="happy">
+        <span class="theme-check"></span><strong>Theme 1</strong><small>Nature · Wind &amp; Leaves</small>
+      </button>
+      <button class="theme-option" type="button" data-theme-choice="rose">
+        <span class="theme-check"></span><strong>Theme 2</strong><small>Blood Rose &amp; Chess ♟</small>
+      </button>
+      <button class="theme-option" type="button" data-theme-choice="drive">
+        <span class="theme-check"></span><strong>Theme 3</strong><small>Eurobeat · Wind Run ♫</small>
+      </button>
+    </div>
+  </section>
+
+  <div class="drawer-divider"></div>
+
+  <section class="drawer-nowplaying" aria-label="Now Playing">
+    <div class="drawer-np-kicker">NOW PLAYING</div>
+    <div class="drawer-np-track" id="drawerNowPlayingTrack">No Track</div>
+    <div class="drawer-np-status" id="drawerNowPlayingStatus">No theme selected</div>
+    <div class="drawer-np-hint">Kontrol lengkap di pojok kanan atas ↑</div>
+  </section>
+
+  <div class="drawer-footer">
+    <strong>U=c Computer Club · v1.0</strong>
+    <span>Made for curious minds ✿</span>
+  </div>
+</aside>
+
+<main class="page-shell" id="homePage">
+  <section class="home-layout">
+    <div class="chess-decor" aria-hidden="true">
+      <span class="chess-piece piece-queen">♛</span>
+      <span class="chess-piece piece-knight">♞</span>
+      <span class="chess-piece piece-rook">♜</span>
+      <span class="chess-piece piece-bishop">♝</span>
+      <span class="chess-piece piece-pawn">♟</span>
+      <span class="chess-piece piece-king">♚</span>
+    </div>
+
+    <div class="funfact-panel" id="funfactPanel">
+      <div class="funfact-kicker" id="funfactKicker">✦ FUN FACT · CPU SCHEDULING</div>
+      <h1 class="funfact-title" id="funfactTitle">Loading fun fact...</h1>
+      <div class="funfact-progress"><div class="funfact-progress-bar" id="funfactProgressBar"></div></div>
+      <p class="funfact-body" id="funfactBody"></p>
+      <div class="funfact-meta">
+        <span class="funfact-tag" id="funfactTag">#scheduling</span>
+        <button class="funfact-next" id="funfactNextButton" type="button">Fun Fact Lain →</button>
+      </div>
+      <div class="funfact-actions">
+        <button class="action-primary" id="exploreButton" type="button">Explore Learning ↗</button>
+      </div>
+      <div class="hero-theme-label"><span class="hero-theme-dot"></span><span id="heroThemeLabel">DEFAULT THEME · NO MUSIC</span></div>
+    </div>
+
+    <div class="menu-grid">
+      <article class="menu-card feature">
+        <div class="card-icon">▤</div>
+        <h2>Learning Space</h2>
+        <p>Pelajari CPU Scheduling melalui materi bertahap, penjelasan konsep, dan contoh Gantt Chart yang dibahas langkah demi langkah.</p>
+        <div class="learning-progress-mini">
+          <div class="learning-progress-top"><span>Progress materi</span><span id="homeLearningProgressText">0/6 bab</span></div>
+          <div class="learning-progress-track"><div class="learning-progress-fill" id="homeLearningProgressFill"></div></div>
+        </div>
+        <button class="card-bottom" id="learningCardButton" type="button">OPEN MODULE CATALOG →</button>
+      </article>
+
+      <article class="menu-card feature">
+        <div class="card-icon">✧</div>
+        <h2>Story Mode</h2>
+        <p>Masuk ke kehidupan Klub Komputer bersama Hina, Lisa, dan anggota baru. Pilih Prolog dulu untuk alur yang utuh.</p>
+        <div class="story-preview-strip">
+          <div class="story-preview-item"><span class="sp-num">P</span><span>Prolog</span></div>
+          <div class="story-preview-item"><span class="sp-num">1</span><span>OS Dasar</span></div>
+          <div class="story-preview-item"><span class="sp-num">2</span><span>SJF</span></div>
+          <div class="story-preview-item"><span class="sp-num">3</span><span>HRN</span></div>
+        </div>
+        <button class="card-bottom" id="storyCardButton" type="button">OPEN STORY MODE →</button>
+      </article>
+    </div>
+  </section>
+
+  <section class="minigames-section" aria-label="Mini Games">
+    <div class="minigames-head">
+      <div>
+        <div class="learning-kicker">U=C ARCADE · MINI GAMES</div>
+        <h2 class="minigames-title">Belajar sambil <span>main</span> dulu, biar gak bosen.</h2>
+        <p class="minigames-sub">5 mini game interaktif soal CPU Scheduling. Bahasa santai, langsung bisa dicoba.</p>
+      </div>
+    </div>
+    <div class="minigames-grid">
+      <button class="minigame-card" type="button" data-game="quiz">
+        <div class="mg-icon">🎯</div>
+        <h3>Tebak Konsep Kilat</h3>
+        <p>Kuis pilihan ganda santai soal SJF, HRN, dan istilah dasar.</p>
+        <span class="mg-open">PLAY →</span>
+      </button>
+      <button class="minigame-card" type="button" data-game="gantt">
+        <div class="mg-icon">🧩</div>
+        <h3>Susun Gantt Chart</h3>
+        <p>Susun urutan 4 proses pakai aturan SJF Non-Preemptive.</p>
+        <span class="mg-open">PLAY →</span>
+      </button>
+      <button class="minigame-card" type="button" data-game="hrn">
+        <div class="mg-icon">🧮</div>
+        <h3>Hitungan Cepat HRN</h3>
+        <p>Hitung Response Ratio dan tentukan pemenang CPU.</p>
+        <span class="mg-open">PLAY →</span>
+      </button>
+      <button class="minigame-card" type="button" data-game="detective">
+        <div class="mg-icon">🕵️</div>
+        <h3>Detektif Starvation</h3>
+        <p>Cerita interaktif: cari penyebab proses yang kelamaan nunggu.</p>
+        <span class="mg-open">PLAY →</span>
+      </button>
+      <button class="minigame-card" type="button" data-game="warung">
+        <div class="mg-icon">☕</div>
+        <h3>Simulasi Warung CPU</h3>
+        <p>Jadi manajer warung digital. Bandingin SJF vs HRN real-time.</p>
+        <span class="mg-open">PLAY →</span>
+      </button>
+    </div>
+  </section>
+</main>
+
+<main class="learning-page" id="learningPage" hidden>
+  <div class="learning-wrap">
+    <div class="learning-crumb">
+      <button class="crumb-home" id="backHomeButton" type="button">← Home</button>
+      <span>LEARNING SPACE</span><span>／</span><span>SISTEM OPERASI</span>
+    </div>
+
+    <section class="learning-hero">
+      <div>
+        <div class="learning-kicker">U=C COURSE · OS-01</div>
+        <h1>CPU Scheduling:<br><span>Non-Preemptive</span></h1>
+        <p>Pelajari konsep CPU Scheduling, SJF Non-Preemptive, dan HRN melalui penjelasan naratif serta contoh perhitungan langkah demi langkah.</p>
+        <div class="learning-tags"><span>SJF Non-Preemptive</span><span>HRN</span><span>Gantt Chart</span><span>Materi & Contoh</span></div>
+      </div>
+      <div class="course-progress-card">
+        <div class="course-progress-top"><span>Materi tersedia</span><span id="courseProgressText">6 bagian</span></div>
+        <div class="course-progress-track"><div class="course-progress-fill" id="courseProgressFill"></div></div>
+        <div class="course-progress-note" id="courseProgressNote">Pilih salah satu bab di menu untuk membaca materi. Pendahuluan akan tampil pertama kali.</div>
+      </div>
+    </section>
+
+    <div class="learning-workspace">
+      <aside class="lesson-sidebar" aria-label="Daftar materi">
+        <div class="sidebar-label">DAFTAR MATERI</div>
+        <div class="sidebar-course">Penjadwalan Proses<br><span style="font-size:10px;color:var(--muted);font-weight:600">SJF Non-Preemptive & HRN</span></div>
+        <nav id="lessonNav">
+          <div class="lesson-nav-group">
+            <div class="sidebar-label">PENGANTAR</div>
+            <button class="lesson-nav-btn active" type="button" data-lesson="overview"><span class="lesson-nav-number">00</span><span>Pendahuluan</span></button>
+          </div>
+          <div class="lesson-nav-group">
+            <div class="sidebar-label">SJF (SHORTEST JOB FIRST)</div>
+            <button class="lesson-nav-btn" type="button" data-lesson="sjf_teori"><span class="lesson-nav-number">01</span><span>Konsep & Teori</span></button>
+            <button class="lesson-nav-btn" type="button" data-lesson="sjf_hitung"><span class="lesson-nav-number">02</span><span>Perhitungan Gantt</span></button>
+          </div>
+          <div class="lesson-nav-group">
+            <div class="sidebar-label">HRN (HIGHEST RESPONSE RATIO NEXT)</div>
+            <button class="lesson-nav-btn" type="button" data-lesson="hrn_teori"><span class="lesson-nav-number">03</span><span>Konsep & Teori</span></button>
+            <button class="lesson-nav-btn" type="button" data-lesson="hrn_hitung"><span class="lesson-nav-number">04</span><span>Perhitungan Gantt</span></button>
+            <button class="lesson-nav-btn" type="button" data-lesson="perbandingan"><span class="lesson-nav-number">05</span><span>Perbandingan & Rangkuman</span></button>
+          </div>
+        </nav>
+        <div class="sidebar-tip">Saran belajar: mulai dari Pendahuluan, lanjutkan ke teori dan contoh perhitungan SJF, kemudian pelajari HRN dan rangkum perbedaannya.</div>
+      </aside>
+
+      <section class="lesson-panel" aria-live="polite">
+        <div id="lessonContent"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<main class="story-page" id="storyPage" hidden>
+  <div id="episodeMenu" class="episode-menu-container">
+    <h2 class="episode-title">Pilih Episode</h2>
+    <p class="episode-sub">Disarankan mulai dari Prolog supaya alur ceritanya nyambung.</p>
+    <div class="episode-list">
+      <button class="episode-btn" onclick="mulaiEpisode('prolog')">Prolog</button>
+      <button class="episode-btn" onclick="mulaiEpisode('eps1')">Episode 1: Pengenalan Sistem Operasi</button>
+      <button class="episode-btn" onclick="mulaiEpisode('eps2')">Episode 2: SJF Scheduling</button>
+      <button class="episode-btn" onclick="mulaiEpisode('eps3')">Episode 3: HRN Scheduling</button>
+    </div>
+    <button class="back-home-btn" id="storyBackHomeButtonMenu">← Kembali ke Home</button>
+  </div>
+
+  <div id="vnContainer" style="display: none;">
+    <div class="story-toolbar">
+      <div class="story-toolbar-copy">
+        <strong>U=c · Story Mode</strong>
+        <small id="currentEpisodeTitle">Memuat cerita...</small>
+      </div>
+      <div class="story-toolbar-actions">
+        <button id="storyToLearningButton" type="button">Buka Learning Space</button>
+        <button id="backToEpisodeMenu" type="button">← Pilih Episode Lain</button>
+        <button class="primary" id="storyBackHomeButton" type="button">← Kembali ke Home</button>
+      </div>
+    </div>
+    <div class="story-loading-overlay" id="storyLoadingOverlay">
+      <div class="story-loading-box">
+        <div class="story-loading-kicker">MEMBUKA CERITA...</div>
+        <div class="story-loading-text" id="storyLoadingText">Selamat datang di Klub Komputer...</div>
+      </div>
+    </div>
+    <iframe class="story-frame" id="storyFrame" title="U=c Visual Novel Story Mode" loading="eager" allow="fullscreen"></iframe>
+  </div>
+</main>
+
+<!-- MINI GAME MODAL -->
+<div class="mg-modal" id="mgModal" aria-hidden="true">
+  <div class="mg-modal-backdrop" id="mgModalBackdrop"></div>
+  <div class="mg-modal-box" role="dialog" aria-modal="true">
+    <div class="mg-modal-head">
+      <div>
+        <div class="mg-modal-kicker" id="mgModalKicker">U=C ARCADE</div>
+        <h2 class="mg-modal-title" id="mgModalTitle">Mini Game</h2>
+      </div>
+      <button class="mg-modal-close" id="mgModalClose" type="button" aria-label="Tutup mini game">×</button>
+    </div>
+    <div class="mg-modal-body" id="mgModalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<audio id="themeAudio" loop preload="none">
+  <source src="./src/asset/theme/lagu-utama.mp3" type="audio/mpeg">
+</audio>
+
+<script type="module" src="./src/js/main.js"></script>
+<script type="module" src="./src/js/learning.js"></script>
+<script type="module" src="./src/js/story.js"></script>
+</body>
+</html>
